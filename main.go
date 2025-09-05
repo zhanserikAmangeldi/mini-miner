@@ -21,15 +21,14 @@ func main() {
 		word = "students+" + strconv.Itoa(counter)
 		hashed_word := sha256.Sum256([]byte(word))
 
-		hex_word := fmt.Sprintf("%x", hashed_word[:lead_zeros/2])
-		zero_or_not, err := strconv.Atoi(hex_word)
+		hex_word := fmt.Sprintf("%x", hashed_word)
+		zero_or_not, err := strconv.Atoi(hex_word[:lead_zeros])
 		if err != nil {
 			zero_or_not = 1
-			fmt.Println("failed try get lead zeros:", err)
 		}
 
 		if zero_or_not == 0 && hashed_word[lead_zeros] != 0 {
-			fmt.Println(word)
+			fmt.Println(word, "-", hex_word)
 			return
 		}
 
